@@ -2,20 +2,37 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function NavBar() {
-	const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
 
-	return (
-		<nav>
-			<Link to="./Blog">Blog</Link>
+  const navStyle = {
+    padding: "10px",
+    borderBottom: "2px solid yellow",
+  };
 
-			{isAuthenticated ? (
-				<>
-					<Link to="./Admin">Admin</Link>
-					<button onClick={logout}>Log Out</button>
-				</>
-			) : (
-				<Link to="./Login">Log in</Link>
-			)}
-		</nav>
-	);
+  const buttonStyle = {
+    backgroundColor: "#007bff",
+    color: "white",
+    padding: "10px 20px",
+    margin: "10px",
+    border: "none",
+    borderRadius: "5px",
+    fontSize: "1rem",
+  };
+
+  return (
+    <nav style={navStyle}>
+      <Link to="./Blog">Blog |</Link>
+
+      {isAuthenticated ? (
+        <>
+          <Link to="./Admin"> Admin</Link>
+          <button style={buttonStyle} onClick={logout}>
+            Log Out
+          </button>
+        </>
+      ) : (
+        <Link to="./Login"> Login</Link>
+      )}
+    </nav>
+  );
 }
